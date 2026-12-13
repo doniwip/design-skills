@@ -14,7 +14,7 @@ Alat: tools `figma-console` (figma_execute, figma_capture_screenshot, figma_list
 0. **Konfirmasi scope & konteks di awal**: file, page, dan section mana yang boleh disentuh, plus konteks project yang perlu (produk/modul, role yang ada, tujuan flow). Lewati yang sudah jelas dari pesan user; tanya sekali, singkat.
 1. **Scan seluruh desain di page** dalam scope (per section, lihat Fase 0 & 1).
 2. **List pertanyaan** soal flow/konteks kalau masih ada yang ganjel, termasuk konfirmasi screen/flow yang terlihat hilang (Fase 2).
-3. **Kalau info sudah cukup, langsung dokumentasikan** pakai aturan di skill ini (Fase 3).
+3. **Kalau info sudah cukup dan tabel koneksi sudah dikonfirmasi, langsung dokumentasikan** pakai aturan di skill ini (Fase 3).
 4. **Rename frame/screen bila perlu** supaya lebih sesuai (Fase 3, Penamaan layer).
 5. **Tutup dengan catatan kekurangan**: hal yang bisa dilengkapi desainer supaya dokumentasi lebih mudah dibaca (Fase 4).
 
@@ -145,7 +145,7 @@ Skill tidak menggambar arrow. Setelah layout selesai, tulis daftar koneksi supay
 - Per page: `figma.currentPage.setSharedPluginData('brilinkFlow', 'edges', JSON.stringify({version: 1, edges: [...]}))`. Satu edge: `{from, to, type, label}`; `from` dan `to` = id node frame screen atau instance Decision.
 - **Asal dari tombol:** kalau label edge menyebut tombol pemicu (mis. "Klik Mulai Proses"), set `from` ke id node tombol di dalam screen asal, bukan id frame-nya. Tombol dicari dengan mencocokkan teks label ke teks tombol ("Mulai Proses"). `to` tetap id frame screen tujuan. Edge Yes/No dari Decision, edge ke chip navigasi, dan edge tanpa tombol pemicu tetap frame ke frame. Kalau tombol tidak ketemu atau ada lebih dari satu yang cocok, pakai frame ke frame dan sebut di catatan.
 - `type`: `main` (langkah utama happy path), `yes` dan `no` (output Decision), `back` (kembali/retry/alternatif), `optional` (referensi ke flow lain). Label arrow main = aksi user, kata kerja 3-4 kata ("Tap Lanjutkan"); label yes/no cukup "Yes"/"No".
-- Hanya edge yang sudah dikonfirmasi user di Fase 2 (atau jelas tanpa ragu). Jangan menebak koneksi lintas section.
+- Daftar koneksi SELALU ditampilkan dulu sebagai tabel (asal, tujuan, jenis, label, penanda ✅ jelas dari desain / ❓ tebakan) dan baru ditulis setelah user konfirmasi, walaupun tidak ada pertanyaan lain. Edge ❓ yang ditolak atau tidak dijawab tidak ditulis. Screen yang urutannya tidak jelas (mis. state mikro seperti Auto Scroll) tidak disambung, cukup disebut di tabel. Jangan menebak koneksi lintas section.
 - Ganti seluruh daftar tiap kali skill dijalankan (daftar lama tidak digabung).
 - Dukungan sisi plugin (F14) mungkin belum aktif; kalau Refresh tidak membuat arrow, daftar tetap berguna sebagai dokumentasi koneksi.
 
