@@ -143,6 +143,7 @@ Kerjakan per section, screenshot setelah tiap section untuk cek overlap. Jangan 
 Skill tidak menggambar arrow. Setelah layout selesai, tulis daftar koneksi supaya plugin EZ Flow milik Doni bisa membuat arrow lewat tombol Refresh:
 
 - Per page: `figma.currentPage.setSharedPluginData('brilinkFlow', 'edges', JSON.stringify({version: 1, edges: [...]}))`. Satu edge: `{from, to, type, label}`; `from` dan `to` = id node frame screen atau instance Decision.
+- **Asal dari tombol:** kalau label edge menyebut tombol pemicu (mis. "Klik Mulai Proses"), set `from` ke id node tombol di dalam screen asal, bukan id frame-nya. Tombol dicari dengan mencocokkan teks label ke teks tombol ("Mulai Proses"). `to` tetap id frame screen tujuan. Edge Yes/No dari Decision, edge ke chip navigasi, dan edge tanpa tombol pemicu tetap frame ke frame. Kalau tombol tidak ketemu atau ada lebih dari satu yang cocok, pakai frame ke frame dan sebut di catatan.
 - `type`: `main` (langkah utama happy path), `yes` dan `no` (output Decision), `back` (kembali/retry/alternatif), `optional` (referensi ke flow lain). Label arrow main = aksi user, kata kerja 3-4 kata ("Tap Lanjutkan"); label yes/no cukup "Yes"/"No".
 - Hanya edge yang sudah dikonfirmasi user di Fase 2 (atau jelas tanpa ragu). Jangan menebak koneksi lintas section.
 - Ganti seluruh daftar tiap kali skill dijalankan (daftar lama tidak digabung).
