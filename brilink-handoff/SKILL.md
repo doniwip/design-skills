@@ -63,13 +63,15 @@ Scan SELURUH page dalam scope, satu section top-level per call sampai semua terb
 | State | Dipakai untuk |
 |---|---|
 | Primary | Happy path & screen standar |
-| Success | Hasil berhasil, status Disetujui/Selesai |
+| Success | Hasil berhasil, status Disetujui/Selesai, Pembayaran Diproses |
 | Error | Gagal, validasi gagal, status Ditolak |
-| Warning | Edge case & exception: empty state, data tidak ditemukan, sudah pernah dibuat, timeout, limit, koneksi, status Menunggu |
+| Warning | Edge case & exception: data tidak ditemukan, sudah pernah dibuat, timeout, limit, koneksi, status Menunggu (Vendor/HC/FMA) |
 | Information | Bottom sheet, popup, tooltip, info tambahan |
 | Neutral | Variasi tampilan (Full Table), alternatif, referensi, existing/as-is |
 
-Target sehat: Primary jangan mendominasi. Kalau lebih dari ~50% header Primary, cek ulang apakah status/variasi salah diberi Primary.
+Pengecualian (keputusan Doni): **Empty State** dan status **Sedang Diverifikasi** memakai state default (Primary), bukan Warning atau Error. Hanya dua itu; status lain tetap ikut tabel (Menunggu = Warning, Ditolak = Error, Disetujui/Pembayaran Diproses = Success). Kalau ada status lain yang ragu masuk mana, tanya user.
+
+Target sehat: Primary jangan mendominasi, selain karena pengecualian di atas. Kalau lebih dari ~50% header Primary, cek ulang apakah status/variasi salah diberi Primary.
 
 ### Isi header
 
@@ -121,6 +123,7 @@ Tunggu jawaban untuk poin yang ditanyakan. Jangan mengubah file sebelum pertanya
   - Header grup ke header anak 80, header anak ke blok 80.
   - Antar blok dalam satu grup 300, antar grup 600. Urutan tipe sama persis di setiap grup supaya bisa dibandingkan.
   - Kalau hanya satu dimensi, pakai header Neutral per blok tanpa header grup.
+- **Chip navigasi** (opsional): kalau screen terakhir sebuah alur jauh dari screen tujuannya (mis. lintas Step/section, sehingga arrow akan panjang dan menyilang), boleh taruh chip di screen terakhir itu, dan WAJIB diberi link (hyperlink node Figma) ke screen tujuan supaya sekali klik langsung loncat ke sana. Pakai komponen chip yang sudah ada di file; kalau tidak ada, tanya user, jangan bikin gaya baru. Ini bukan Arrow dan bukan screen baru. Batas "jauh" belum baku: kalau ragu, tanya user di Fase 2.
 - Lebar header = lebar screen yang dinaungi (360 mobile, 1440 desktop, atau selebar grup). Semua X/Y kelipatan 8.
 
 ### Penamaan layer
