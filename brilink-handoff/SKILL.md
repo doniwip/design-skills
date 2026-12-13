@@ -26,6 +26,7 @@ Kalau desainer menambah screen setelah dokumentasi selesai, mereka yang memberi 
 2. **Jangan ubah isi screen.** Yang boleh: posisi, nama layer frame, memasukkan ke Section. Isi, ukuran, style tidak disentuh.
 3. **Jangan hapus screen**, termasuk yang terlihat duplikat. Duplikat hanya ditandai.
 4. **Scope MVP: Section + Section Header + Decision + layout + rename.** Tidak bikin notes, tidak bikin Arrow (desainer tarik sendiri, mis. lewat plugin miliknya), tidak bikin ID screen. Spacing wajib menyisakan ruang buat arrow. Connector/garis lama yang sudah ada di page boleh dihapus kalau menghalangi penataan atau rutenya jadi berantakan setelah screen dipindah; sebelum dihapus, catat tiap connector (id, node awal & akhir, label) di data backup `brilinkFlow/backup`. Hanya connector, jangan hapus screen atau frame lain.
+   **Arrow plugin EZ Flow dilindungi**: grup bernama `A → B` (yang punya plugin data, biasanya berisi vector + label, di dalam section atau di frame `🔗 Connectors` level page) bukan connector native. Jangan hapus, jangan pindah, jangan di-rename, dan jangan dihitung sebagai screen saat menata. Saat memindah screen, ID node tidak berubah sehingga arrow tetap nyambung; user cukup buka plugin lalu Refresh.
 5. **Komponen wajib dari library**, bukan tiruan, bukan detach, bukan ganti warna manual. Section Header dari library "Design System Standarization BRILink (Old)"; kalau file tidak terkoneksi ke library itu, pakai fallback salin instance (lihat Fase 0). Decision dari library yang sama kecuali user bilang lain; kalau di library tidak ada, boleh bikin komponen lokal sendiri (lihat Fase 0). Jangan pernah pakai diamond FigJam (SHAPE_WITH_TEXT).
 6. **Tanya dulu kalau ada yang ganjel.** Fase 0 sampai 2 read-only. Kalau ada pertanyaan, file baru diubah setelah dijawab. Kalau tidak ada yang ganjel, langsung lanjut ke Fase 3 tanpa menunggu, karena posisi & nama awal sudah di-backup.
 7. **Jangan sentuh apa pun di luar scope** yang disepakati di langkah 0.
@@ -86,6 +87,7 @@ Kalau semua jelas, cukup kirim satu baris bahwa info sudah cukup dan proses dimu
 1. Struktur section yang diusulkan (role > fitur/sub-flow > Step > grup state).
 2. Tabel per section: urutan screen, baris di bawahnya, Section Name, Screen Name, State header, nama frame baru.
 3. Daftar Decision: posisi (di antara screen apa) + teks Kondisi.
+3b. Daftar koneksi antar screen/decision (asal, tujuan, jenis, label) yang akan ditulis untuk plugin EZ Flow (lihat Fase 3).
 4. Temuan yang perlu keputusan user, bernomor, tiap poin dengan tebakan (❓) supaya cukup dijawab "ok" atau koreksi: screen yang tidak jelas alurnya, variasi vs cabang, flow role duplikat, nama salah copy-paste, istilah yang bentrok.
 5. Yang terlihat hilang dari flow (hanya disebut, tidak dibuat).
 
@@ -136,6 +138,16 @@ Isi teks header & decision lewat component property (Section Name, Screen Name, 
 
 Kerjakan per section, screenshot setelah tiap section untuk cek overlap. Jangan menyentuh section yang tidak disetujui.
 
+### Daftar koneksi untuk plugin EZ Flow
+
+Skill tidak menggambar arrow. Setelah layout selesai, tulis daftar koneksi supaya plugin EZ Flow milik Doni bisa membuat arrow lewat tombol Refresh:
+
+- Per page: `figma.currentPage.setSharedPluginData('brilinkFlow', 'edges', JSON.stringify({version: 1, edges: [...]}))`. Satu edge: `{from, to, type, label}`; `from` dan `to` = id node frame screen atau instance Decision.
+- `type`: `main` (langkah utama happy path), `yes` dan `no` (output Decision), `back` (kembali/retry/alternatif), `optional` (referensi ke flow lain). Label arrow main = aksi user, kata kerja 3-4 kata ("Tap Lanjutkan"); label yes/no cukup "Yes"/"No".
+- Hanya edge yang sudah dikonfirmasi user di Fase 2 (atau jelas tanpa ragu). Jangan menebak koneksi lintas section.
+- Ganti seluruh daftar tiap kali skill dijalankan (daftar lama tidak digabung).
+- Dukungan sisi plugin (F14) mungkin belum aktif; kalau Refresh tidak membuat arrow, daftar tetap berguna sebagai dokumentasi koneksi.
+
 ## Fase 4: Verifikasi & laporan
 
 Screenshot hasil per section, lalu cek:
@@ -150,7 +162,7 @@ Screenshot hasil per section, lalu cek:
 - [ ] Nama layer sesuai konvensi, tidak ada nama salah copy-paste
 - [ ] Tidak ada screen baru, tidak ada screen dihapus, isi screen utuh
 
-Lapor ke user: screenshot, ringkasan perubahan, decision yang ditambah, frame yang di-rename, pengingat arrow tinggal ditarik, dan cara balikin dari data `brilinkFlow/backup`.
+Lapor ke user: screenshot, ringkasan perubahan, decision yang ditambah, frame yang di-rename, pengingat buka plugin EZ Flow lalu Refresh (atau arrow tinggal ditarik kalau sync belum aktif), dan cara balikin dari data `brilinkFlow/backup`.
 
 ### Catatan untuk desainer (wajib di akhir laporan)
 
