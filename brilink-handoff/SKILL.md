@@ -101,7 +101,7 @@ Tunggu jawaban untuk poin yang ditanyakan. Jangan mengubah file sebelum pertanya
 - Di dalamnya: sub-flow (Tambah Baru, Ubah Data, Table Main View) > `Step N - {Nama Step}` > grup state (Error State, All States).
 - Grup Error diberi background section merah muda; grup lain pakai background section abu default. Hanya grup Error yang diwarnai.
 - Satu header Primary boleh selebar satu Step (menaungi semua screen di step itu). Header per screen dipakai untuk cabang & variasi.
-- Padding dalam section 120.
+- Padding screen ke tepi kotak section: minimal **900** di keempat sisi (atas, kanan, kiri, bawah) untuk section Step dan section Role. Jarak antar section Step 600, antar section top-level 1200. Grup kecil bersarang (Error State, sub-section Interaction) tetap 120 sampai Doni konfirmasi.
 
 ### Spacing (semua kelipatan 300, kecuali header)
 
